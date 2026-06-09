@@ -1,7 +1,19 @@
 import Dashboard from "./pages/Dashboard";
+import CreateRequest from "./pages/CreateRequest";
 
 function App() {
-  return <Dashboard />;
+
+  return (
+    <div>
+
+      <CreateRequest />
+
+      <hr />
+
+      <Dashboard />
+
+    </div>
+  );
 }
 
 export default App;

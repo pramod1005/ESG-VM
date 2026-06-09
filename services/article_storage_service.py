@@ -1,6 +1,25 @@
 from sqlalchemy import text
 from database.connection import engine
 from services.language_service import detect_language
+from sqlalchemy import text
+
+
+def get_available_files():
+
+    with engine.connect() as conn:
+
+        result = conn.execute(
+            text("""
+                SELECT DISTINCT file_name
+                FROM article_content
+                ORDER BY file_name
+            """)
+        )
+
+        return [
+            row[0]
+            for row in result.fetchall()
+        ]
 
 def save_article_content(
     file_name,

@@ -57,7 +57,12 @@ def process_reprocessing_requests():
             f"\nLooking For File:\n"
             f"{output_file_path}"
         )
-
+        
+        print(
+            f"\nFile Exists: "
+            f"{os.path.exists(output_file_path)}"
+        )
+        
         if os.path.exists(
             output_file_path
         ):
@@ -138,29 +143,29 @@ def process_reprocessing_requests():
                             f"\nUpdated {excel_column}"
                         )
                 
-                reprocessed_file_name = (
+                output_file_name = (
                     file_name.replace(
                         ".xlsx",
-                        "_reprocessed.xlsx"
+                        "_output.xlsx"
                     )
                 )
 
-                reprocessed_file_path = os.path.join(
+                output_file_path = os.path.join(
                     "Output",
-                    reprocessed_file_name
+                    output_file_name
                 )
 
                 df.to_excel(
-                    reprocessed_file_path,
+                    output_file_path,
                     index=False
                 )
 
                 print(
-                    f"\nReprocessed File Created:"
+                    f"\nOutput File Created:"
                 )
 
                 print(
-                    reprocessed_file_path
+                    output_file_path
                 )
 
                 mark_request_completed(

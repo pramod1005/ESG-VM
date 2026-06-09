@@ -14,6 +14,10 @@ from services.article_storage_service import (
     save_article_content
 )
 
+from agents.esg_generation_agent import (
+    generate_esg_for_file
+)
+
 from services.excel_service import read_excel_file
 from services.article_service import extract_article
 from services.language_service import detect_language
@@ -146,8 +150,9 @@ News Link  : {row['ESGNewsLink']}
                     else:
 
                         print("\nTranslation Failed, Using Original Text")
-                print("\nGenerating ESG Output...")
+                # print("\nGenerating ESG Output...")
 
+                """
                 esg_result = generate_esg(
                                 article_text,
                                 file
@@ -181,7 +186,7 @@ News Link  : {row['ESGNewsLink']}
                 df.at[index, "ESGImpact"] = impact
 
                 df.at[index, "AIdoneBy"] = "Gemini-2.5-Flash"
-
+                """
             else:
 
                 print("Failed To Extract Article")
@@ -192,7 +197,13 @@ News Link  : {row['ESGNewsLink']}
             "EXCEL_READ",
             "SUCCESS"
         )
-        
+        print(
+            "\nStarting ESG Generation :"
+        )
+        df = generate_esg_for_file(
+            file,
+            df
+        )
         output_file_path = create_output_file(
             dataframe=df,
             original_file_name=file,

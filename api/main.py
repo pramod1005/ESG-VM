@@ -6,9 +6,21 @@ from api.routes.qa_routes import (
 from api.routes.reprocess_routes import (
     router as reprocess_router
 )
+from fastapi.middleware.cors import CORSMiddleware
 
 app = FastAPI(
     title="ESG News Processing Platform"
+)
+app.add_middleware(
+    CORSMiddleware,
+
+    allow_origins=["*"],
+
+    allow_credentials=True,
+
+    allow_methods=["*"],
+
+    allow_headers=["*"]
 )
 
 app.include_router(
@@ -30,5 +42,5 @@ app.include_router(
 def home():
 
     return {
-        "message": "ESG Platform Running"
+        "message": "CORS TEST 123"
     }

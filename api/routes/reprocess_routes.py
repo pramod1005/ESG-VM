@@ -13,7 +13,21 @@ from services.reprocessing_engine import (
     process_reprocessing_requests
 )
 
+from services.article_storage_service import (
+    get_available_files
+)
+
 router = APIRouter()
+
+
+@router.get("/available-files")
+def available_files():
+
+    files = get_available_files()
+
+    return {
+        "files": files
+    }
 
 
 @router.post("/reprocessing-request")
@@ -21,10 +35,14 @@ def create_request(
     request: ReprocessingRequestSchema
 ):
 
+    fields = ",".join(
+        request.fields_to_regenerate
+    )
+
     create_reprocessing_request(
         request.file_name,
         request.row_number,
-        request.fields_to_regenerate,
+        fields,
         request.override_prompt
     )
 
