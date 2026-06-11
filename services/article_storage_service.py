@@ -59,8 +59,35 @@ def get_available_files():
         list(files)
     )
 
+def get_articles_by_processing_id(
+    processing_id
+):
+
+    articles = load_articles()
+
+    result = []
+
+    for article in articles:
+
+        if (
+            article["processing_id"]
+            ==
+            processing_id
+        ):
+
+            result.append(
+                (
+                    article["row_number"],
+                    article["article_text"],
+                    article["language"]
+                )
+            )
+
+    return result
+
 
 def save_article_content(
+    processing_id,
     file_name,
     row_number,
     article_url,
@@ -72,6 +99,7 @@ def save_article_content(
 
     articles.append(
         {
+            "processing_id": processing_id,
             "file_name": file_name,
             "row_number": row_number,
             "article_url": article_url,

@@ -1,7 +1,3 @@
-from services.article_content_service import (
-    get_articles_by_file
-)
-
 from services.translation_service import (
     translate_to_english
 )
@@ -10,14 +6,17 @@ from services.esg_generation_service import (
     generate_esg
 )
 
+from services.article_content_service import (
+    get_articles_by_processing_id
+)
 
 def generate_esg_for_file(
-    file_name,
+    processing_id,
     df
 ):
 
-    articles = get_articles_by_file(
-        file_name
+    articles = get_articles_by_processing_id(
+        processing_id
     )
 
     print(

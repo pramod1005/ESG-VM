@@ -1,5 +1,6 @@
 import os
 import shutil
+import uuid
 
 from services.output_service import (
     create_output_file
@@ -37,7 +38,11 @@ REQUIRED_COLUMNS = [
 def process_files():
 
     files = os.listdir(INPUT_FOLDER)
-
+    
+    processing_id = str(
+    uuid.uuid4()
+    )
+    
     for file in files:
 
         if not file.endswith(".xlsx"):
@@ -126,6 +131,7 @@ News Link  : {row['ESGNewsLink']}
                 language = detect_language(article_text)
                 
                 save_article_content(
+                    processing_id=processing_id,
                     file_name=file,
                     row_number=index + 1,
                     article_url=news_link,
@@ -197,7 +203,7 @@ News Link  : {row['ESGNewsLink']}
             "\nStarting ESG Generation :"
         )
         df = generate_esg_for_file(
-            file,
+            processing_id,
             df
         )
         output_file_path = create_output_file(

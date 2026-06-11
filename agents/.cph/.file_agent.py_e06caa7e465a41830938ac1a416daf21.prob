@@ -1,0 +1,1 @@
+{"name":"Local: file_agent","url":"c:\\esg-agent-platform\\agents\\file_agent.py","tests":[{"id":1781169600509,"input":"","output":""}],"interactive":false,"memoryLimit":1024,"timeLimit":3000,"srcPath":"c:\\esg-agent-platform\\agents\\file_agent.py","group":"local","local":true}
