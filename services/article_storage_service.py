@@ -1,25 +1,64 @@
-from sqlalchemy import text
-from database.connection import engine
-from services.language_service import detect_language
-from sqlalchemy import text
+import json
+import os
+
+
+ARTICLE_FILE = (
+    "Storage/article_content.json"
+)
+
+
+def load_articles():
+
+    if not os.path.exists(
+        ARTICLE_FILE
+    ):
+        return []
+
+    with open(
+        ARTICLE_FILE,
+        "r",
+        encoding="utf-8"
+    ) as file:
+
+        return json.load(
+            file
+        )
+
+
+def save_articles(
+    articles
+):
+
+    with open(
+        ARTICLE_FILE,
+        "w",
+        encoding="utf-8"
+    ) as file:
+
+        json.dump(
+            articles,
+            file,
+            indent=4,
+            ensure_ascii=False
+        )
 
 
 def get_available_files():
 
-    with engine.connect() as conn:
+    articles = load_articles()
 
-        result = conn.execute(
-            text("""
-                SELECT DISTINCT file_name
-                FROM article_content
-                ORDER BY file_name
-            """)
+    files = set()
+
+    for article in articles:
+
+        files.add(
+            article["file_name"]
         )
 
-        return [
-            row[0]
-            for row in result.fetchall()
-        ]
+    return sorted(
+        list(files)
+    )
+
 
 def save_article_content(
     file_name,
@@ -29,85 +68,72 @@ def save_article_content(
     language
 ):
 
-    with engine.begin() as conn:
+    articles = load_articles()
 
-        conn.execute(
-            text("""
-                INSERT INTO article_content
-                (
-                    file_name,
-                    row_number,
-                    article_url,
-                    article_text,
-                    language
-                )
-                VALUES
-                (
-                    :file_name,
-                    :row_number,
-                    :article_url,
-                    :article_text,
-                    :language
-                )
-            """),
-            {
-                "file_name": file_name,
-                "row_number": row_number,
-                "article_url": article_url,
-                "article_text": article_text,
-                "language": language
-            }
-        )
-        
+    articles.append(
+        {
+            "file_name": file_name,
+            "row_number": row_number,
+            "article_url": article_url,
+            "article_text": article_text,
+            "language": language
+        }
+    )
+
+    save_articles(
+        articles
+    )
+
+
 def get_article_content(
     file_name,
     row_number
 ):
 
-    with engine.connect() as conn:
+    articles = load_articles()
 
-        result = conn.execute(
-            text("""
-                SELECT article_text
-                FROM article_content
-                WHERE file_name = :file_name
-                AND row_number = :row_number
-                ORDER BY id DESC
-                LIMIT 1
-            """),
-            {
-                "file_name": file_name,
-                "row_number": row_number
-            }
-        )
+    for article in reversed(
+        articles
+    ):
 
-        row = result.fetchone()
+        if (
+            article["file_name"]
+            ==
+            file_name
+            and
+            article["row_number"]
+            ==
+            row_number
+        ):
 
-        if row:
-            return row[0]
+            return article[
+                "article_text"
+            ]
 
-        return None
+    return None
+
 
 def get_article_record(
     file_name,
     row_number
 ):
 
-    with engine.connect() as conn:
+    articles = load_articles()
 
-        result = conn.execute(
-            text("""
-                SELECT *
-                FROM article_content
-                WHERE file_name = :file_name
-                AND row_number = :row_number
-                ORDER BY id DESC
-                LIMIT 1
-            """),
-            {
-                "file_name": file_name,
-                "row_number": row_number
-            }
-        )
+    for article in reversed(
+        articles
+    ):
 
-        return result.fetchone()
+        if (
+            article["file_name"]
+            ==
+            file_name
+            and
+            article["row_number"]
+            ==
+            row_number
+        ):
+
+            return article
+
+    return None

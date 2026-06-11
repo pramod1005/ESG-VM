@@ -1,6 +1,52 @@
-from sqlalchemy import text
-from database.connection import engine
-from services.language_service import detect_language
+import json
+import os
+
+
+BATCH_FILE = (
+    "Storage/batch_jobs.json"
+)
+
+
+def load_batch_jobs():
+
+    if not os.path.exists(
+        BATCH_FILE
+    ):
+        return []
+
+    with open(
+        BATCH_FILE,
+        "r",
+        encoding="utf-8"
+    ) as file:
+
+        try:
+
+            return json.load(
+                file
+            )
+
+        except json.JSONDecodeError:
+
+            return []
+
+
+def save_batch_jobs(
+    jobs
+):
+
+    with open(
+        BATCH_FILE,
+        "w",
+        encoding="utf-8"
+    ) as file:
+
+        json.dump(
+            jobs,
+            file,
+            indent=4,
+            ensure_ascii=False
+        )
 
 
 def create_batch_job(
@@ -9,64 +55,56 @@ def create_batch_job(
     status="PENDING"
 ):
 
-    with engine.begin() as conn:
+    jobs = load_batch_jobs()
 
-        conn.execute(
-            text("""
-                INSERT INTO batch_jobs
-                (
-                    file_name,
-                    batch_job_id,
-                    status
-                )
-                VALUES
-                (
-                    :file_name,
-                    :batch_job_id,
-                    :status
-                )
-            """),
-            {
-                "file_name": file_name,
-                "batch_job_id": batch_job_id,
-                "status": status
-            }
-        )
-        
+    jobs.append(
+        {
+            "file_name": file_name,
+            "batch_job_id": batch_job_id,
+            "status": status
+        }
+    )
+
+    save_batch_jobs(
+        jobs
+    )
+
+
 def update_batch_job_status(
     batch_job_id,
     status
 ):
 
-    with engine.begin() as conn:
+    jobs = load_batch_jobs()
 
-        conn.execute(
-            text("""
-                UPDATE batch_jobs
-                SET status = :status
-                WHERE batch_job_id = :batch_job_id
-            """),
-            {
-                "status": status,
-                "batch_job_id": batch_job_id
-            }
-        )
+    for job in jobs:
+
+        if (
+            job["batch_job_id"]
+            ==
+            batch_job_id
+        ):
+
+            job["status"] = status
+
+            break
+
+    save_batch_jobs(
+        jobs
+    )
+
 
 def get_pending_batch_jobs():
 
-    with engine.connect() as conn:
+    jobs = load_batch_jobs()
 
-        result = conn.execute(
-            text("""
-                SELECT *
-                FROM batch_jobs
-                WHERE status IN
-                (
-                    'PENDING',
-                    'RUNNING'
-                )
-            """)
-        )
-
-        return result.fetchall()
-    
+    return [
+        job
+        for job in jobs
+        if job["status"]
+        in
+        [
+            "PENDING",
+            "RUNNING"
+        ]
+    ]

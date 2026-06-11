@@ -1,26 +1,51 @@
-from sqlalchemy import text
+import json
+import os
 
-from database.connection import engine
+
+ARTICLE_FILE = (
+    "Storage/article_content.json"
+)
+
 
 def get_articles_by_file(
     file_name
 ):
 
-    with engine.connect() as conn:
+    if not os.path.exists(
+        ARTICLE_FILE
+    ):
+        return []
 
-        result = conn.execute(
-            text("""
-                SELECT
-                    row_number,
-                    article_text,
-                    language
-                FROM article_content
-                WHERE file_name = :file_name
-                ORDER BY row_number
-            """),
-            {
-                "file_name": file_name
-            }
+    with open(
+        ARTICLE_FILE,
+        "r",
+        encoding="utf-8"
+    ) as file:
+
+        articles = json.load(
+            file
         )
 
-        return result.fetchall()
+    result = []
+
+    for article in articles:
+
+        if (
+            article["file_name"]
+            ==
+            file_name
+        ):
+
+            result.append(
+                (
+                    article["row_number"],
+                    article["article_text"],
+                    article["language"]
+                )
+            )
+
+    result.sort(
+        key=lambda x: x[0]
+    )
+
+    return result

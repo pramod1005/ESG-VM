@@ -1,16 +1,11 @@
-import Dashboard from "./pages/Dashboard";
-import CreateRequest from "./pages/CreateRequest";
+import PromptManager from "./pages/PromptManager";
 
 function App() {
 
   return (
     <div>
 
-      <CreateRequest />
-
-      <hr />
-
-      <Dashboard />
+      <PromptManager />
 
     </div>
   );

@@ -1,14 +1,12 @@
-# services/esg_generation_service.py
-
 import json
 import os
 import time
 
 from dotenv import load_dotenv
 from google import genai
+
 from services.prompt_service import (
-    get_active_base_prompt,
-    get_override_prompt
+    get_active_base_prompt
 )
 
 load_dotenv()
@@ -19,36 +17,20 @@ client = genai.Client(
 
 
 def generate_esg(
-    article_text,
-    file_name
+    article_text
 ):
 
     base_prompt = get_active_base_prompt()
 
     if not base_prompt:
+
         raise Exception(
             "No active prompt found"
         )
 
-    override_prompt = get_override_prompt(
-        file_name
-    )
-
-    prompt = base_prompt
-
-    if override_prompt:
-
-        print(
-            "\nOverride Prompt Found"
-        )
-
-        prompt += (
-            "\n\nADDITIONAL INSTRUCTIONS:\n"
-            + override_prompt
-        )
-
-    prompt += (
-        "\n\nARTICLE:\n"
+    prompt = (
+        base_prompt
+        + "\n\nARTICLE:\n"
         + article_text
     )
 
@@ -62,16 +44,40 @@ def generate_esg(
             )
 
             text = response.text.strip()
+            print("\nRAW GEMINI RESPONSE:")
+            print(text)
+            print("\n--------------------")
+            
+            text = text.replace(
+                "```json",
+                ""
+            )
 
-            text = text.replace("```json", "")
-            text = text.replace("```", "")
+            text = text.replace(
+                "```",
+                ""
+            )
+
             text = text.strip()
 
-            result = json.loads(text)
+            result = json.loads(
+                text
+            )
 
-            result.setdefault("headline", "")
-            result.setdefault("summary", "")
-            result.setdefault("esg_impact", "")
+            result.setdefault(
+                "headline",
+                ""
+            )
+
+            result.setdefault(
+                "summary",
+                ""
+            )
+
+            result.setdefault(
+                "esg_impact",
+                ""
+            )
 
             return result
 
@@ -82,6 +88,7 @@ def generate_esg(
             )
 
             if attempt < 2:
+
                 time.sleep(10)
 
     return {

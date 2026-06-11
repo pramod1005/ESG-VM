@@ -9,8 +9,6 @@ langdetect
 
 deep-translator
 
-psycopg2-binary
-sqlalchemy
 
 fastapi
 uvicorn
@@ -18,3 +16,7 @@ uvicorn
 python-dotenv
 
 groq
+
+#we have used pydantic for data validation and settings management, 
+#but it is not explicitly mentioned in the code. It is a dependency of FastAPI, so it will be installed 
+#automatically when you install FastAPI. However, if you want to include it explicitly in your requirements.txt file, you can add:

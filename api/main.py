@@ -1,16 +1,20 @@
 from fastapi import FastAPI
 from api.routes.upload_routes import router as upload_router
-from api.routes.qa_routes import (
-    router as qa_router
-)
-from api.routes.reprocess_routes import (
-    router as reprocess_router
-)
 from fastapi.middleware.cors import CORSMiddleware
+from api.routes.prompt_routes import (
+    router as prompt_router
+)
+
 
 app = FastAPI(
     title="ESG News Processing Platform"
 )
+
+app.include_router(
+    prompt_router,
+    tags=["Prompt"]
+)
+
 app.add_middleware(
     CORSMiddleware,
 
@@ -26,16 +30,6 @@ app.add_middleware(
 app.include_router(
     upload_router,
     tags=["Upload"]
-)
-
-app.include_router(
-    qa_router,
-    tags=["QA"]
-)
-
-app.include_router(
-    reprocess_router,
-    tags=["Admin"]
 )
 
 @app.get("/")

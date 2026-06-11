@@ -1,11 +1,6 @@
 import os
 import shutil
 
-from services.database_service import (
-    insert_file_record,
-    insert_log
-)
-
 from services.output_service import (
     create_output_file
 )
@@ -53,7 +48,7 @@ def process_files():
         print(f"\nProcessing {file}")
 
         # Log File Detection
-        insert_log(
+        """insert_log(
             file,
             "FILE_DETECTED",
             "SUCCESS"
@@ -67,6 +62,7 @@ def process_files():
             "DB_INSERTED",
             "SUCCESS"
         )
+        """
 
         # Read Excel
         df = read_excel_file(file_path)
@@ -87,21 +83,22 @@ def process_files():
 
             if column not in df.columns:
 
-                insert_log(
+                """insert_log(
                     file,
                     "COLUMN_VALIDATION",
                     "FAILED"
                 )
-
+                """
                 raise Exception(
                     f"Missing Column: {column}"
                 )
 
-        insert_log(
+        """insert_log(
             file,
             "COLUMN_VALIDATION",
             "SUCCESS"
         )
+        """
 
         print("\nRows Found:")
 
@@ -154,8 +151,7 @@ News Link  : {row['ESGNewsLink']}
 
                 """
                 esg_result = generate_esg(
-                                article_text,
-                                file
+                                article_text
                             )
 
                 headline = esg_result.get(
@@ -192,11 +188,11 @@ News Link  : {row['ESGNewsLink']}
                 print("Failed To Extract Article")
                 
 
-        insert_log(
+        """insert_log(
             file,
             "EXCEL_READ",
             "SUCCESS"
-        )
+        )"""
         print(
             "\nStarting ESG Generation :"
         )
@@ -222,10 +218,10 @@ News Link  : {row['ESGNewsLink']}
             os.path.join(DONE_FOLDER, file)
         )
 
-        insert_log(
+        """insert_log(
             file,
             "FILE_MOVED",
             "SUCCESS"
-        )
+        )"""
 
         print(f"\n{file} completed")
