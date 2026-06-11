@@ -44,10 +44,6 @@ def generate_esg(
             )
 
             text = response.text.strip()
-            print("\nRAW GEMINI RESPONSE:")
-            print(text)
-            print("\n--------------------")
-            
             text = text.replace(
                 "```json",
                 ""
