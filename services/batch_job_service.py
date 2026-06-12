@@ -1,6 +1,16 @@
 import json
 import os
+from dotenv import load_dotenv
+from google import genai
+from google.genai import types
 
+load_dotenv()
+
+client = genai.Client(
+    api_key=os.getenv(
+        "GEMINI_API_KEY"
+    )
+)
 
 BATCH_FILE = (
     "Storage/batch_jobs.json"
@@ -108,3 +118,29 @@ def get_pending_batch_jobs():
             "RUNNING"
         ]
     ]
+    
+def submit_batch_job(
+    uploaded_file_name,
+    display_name
+):
+
+    batch_job = (
+        client.batches.create(
+            model=
+            "models/gemini-2.5-flash",
+
+            src=
+            types.BatchJobSource(
+                file_name=
+                uploaded_file_name
+            ),
+
+            config=
+            types.CreateBatchJobConfig(
+                display_name=
+                display_name
+            )
+        )
+    )
+
+    return batch_job
