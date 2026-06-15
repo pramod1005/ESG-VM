@@ -20,6 +20,7 @@ groq==1.4.0
 google-auth==2.53.0
 google-genai==2.8.0
 
-#we have used pydantic for data validation and settings management, 
-#but it is not explicitly mentioned in the code. It is a dependency of FastAPI, so it will be installed 
-#automatically when you install FastAPI. However, if you want to include it explicitly in your requirements.txt file, you can add:
+google-api-python-client
+google-auth-httplib2
+google-auth-oauthlib
+

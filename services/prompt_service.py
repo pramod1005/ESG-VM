@@ -1,18 +1,13 @@
+from services.google_drive_service import (
+    read_prompt_file,
+    update_prompt_file
+)
+
+
 def get_active_base_prompt():
 
-    try:
+    return read_prompt_file()
 
-        with open(
-            "prompts/active_prompt.txt",
-            "r",
-            encoding="utf-8"
-        ) as file:
-
-            return file.read()
-
-    except FileNotFoundError:
-
-        return ""
 
 def append_prompt_instruction(
     instruction
@@ -21,13 +16,25 @@ def append_prompt_instruction(
     if not instruction.strip():
         return
 
-    with open(
-        "prompts/active_prompt.txt",
-        "a",
-        encoding="utf-8"
-    ) as file:
+    existing_prompt = (
+        read_prompt_file()
+    )
 
-        file.write("\n\n")
-        file.write(
-            instruction.strip()
-        )
+    updated_prompt = (
+        existing_prompt
+        + "\n\n"
+        + instruction.strip()
+    )
+
+    update_prompt_file(
+        updated_prompt
+    )
+
+
+def replace_prompt(
+    content
+):
+
+    update_prompt_file(
+        content
+    )

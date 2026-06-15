@@ -79,6 +79,34 @@ function PromptManager() {
     }
   };
 
+  const savePrompt = async () => {
+
+  try {
+
+    const response =
+      await api.put(
+        "/prompt",
+        {
+          instruction:
+            currentPrompt
+        }
+      );
+
+    alert(
+      response.data.message
+    );
+
+    loadPrompt();
+
+  } catch (error) {
+
+    console.error(error);
+
+    alert(
+      "Failed To Save Prompt"
+    );
+  }
+};
   return (
 
     <div
@@ -101,12 +129,23 @@ function PromptManager() {
         rows="20"
         cols="100"
         value={currentPrompt}
-        readOnly
+        onChange={(e) =>
+          setCurrentPrompt(
+            e.target.value
+          )
+        }
       />
 
       <br />
       <br />
-
+      <button
+       onClick={savePrompt}
+       >
+        Save Prompt Changes
+       </button>
+       <br />
+       <br />
+       
       <h3>
         New Instruction
       </h3>
