@@ -1,21 +1,24 @@
-pandas
-openpyxl
+pandas==3.0.3
+openpyxl==3.1.5
 
-requests
-beautifulsoup4
-trafilatura
+requests==2.34.2
+beautifulsoup4==4.14.3
+trafilatura==2.0.0
 
-langdetect
+langdetect==1.0.9
 
-deep-translator
+deep-translator==1.11.4
 
 
-fastapi
-uvicorn
+fastapi==0.136.3
+uvicorn==0.48.0
 
-python-dotenv
+python-dotenv==1.2.2
 
-groq
+groq==1.4.0
+
+google-auth==2.53.0
+google-genai==2.8.0
 
 #we have used pydantic for data validation and settings management, 
 #but it is not explicitly mentioned in the code. It is a dependency of FastAPI, so it will be installed 

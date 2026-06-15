@@ -3,7 +3,7 @@ import os
 
 
 ARTICLE_FILE = (
-    "Storage/article_content.json"
+    "storage/article_content.json"
 )
 
 def load_articles():

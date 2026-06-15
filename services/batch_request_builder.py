@@ -6,7 +6,7 @@ from services.prompt_service import (
 )
 
 BATCH_REQUEST_FOLDER = (
-    "Storage/batch_requests"
+    "storage/batch_requests"
 )
 
 

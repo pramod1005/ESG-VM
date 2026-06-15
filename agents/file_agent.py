@@ -322,7 +322,7 @@ News Link  : {row['ESGNewsLink']}
             )
 
             output_jsonl_path = (
-                f"Storage/batch_outputs/"
+                f"storage/batch_outputs/"
                 f"{batch_id.replace('/', '_')}.jsonl"
             )
 

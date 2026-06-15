@@ -13,7 +13,7 @@ client = genai.Client(
 )
 
 BATCH_FILE = (
-    "Storage/batch_jobs.json"
+    "storage/batch_jobs.json"
 )
 
 
