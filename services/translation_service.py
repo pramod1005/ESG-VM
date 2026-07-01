@@ -1,21 +1,67 @@
+import time
+
 from deep_translator import GoogleTranslator
+
+
+MAX_RETRIES = 3
+
+INITIAL_DELAY = 30
 
 
 def translate_to_english(article_text):
 
-    try:
+    delay = INITIAL_DELAY
 
-        translated_text = GoogleTranslator(
-            source="auto",
-            target="en"
-        ).translate(article_text)
+    for attempt in range(
+        1,
+        MAX_RETRIES + 1
+    ):
 
-        return translated_text
+        try:
 
-    except Exception as e:
+            translated_text = (
+                GoogleTranslator(
+                    source="auto",
+                    target="en"
+                ).translate(
+                    article_text
+                )
+            )
 
-        print(
-            f"Translation Error: {e}"
-        )
+            if attempt > 1:
 
-        return None
+                print(
+                    f"Translation succeeded on "
+                    f"attempt {attempt}"
+                )
+
+            return translated_text
+
+        except Exception as e:
+
+            print(
+                f"\nTranslation attempt "
+                f"{attempt} failed:"
+            )
+
+            print(e)
+
+            if attempt < MAX_RETRIES:
+
+                print(
+                    f"Waiting {delay} seconds "
+                    f"before retry..."
+                )
+
+                time.sleep(
+                    delay
+                )
+
+                delay *= 2
+
+    print(
+        f"\nTranslation failed after "
+        f"{MAX_RETRIES} attempts."
+    )
+
+    return None

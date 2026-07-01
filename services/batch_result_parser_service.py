@@ -52,9 +52,43 @@ def parse_batch_output(
                 .strip()
             )
 
-            esg_data = json.loads(
-                response_text
-            )
+            try:
+
+                esg_data = json.loads(
+                    response_text
+                )
+
+            except Exception as e:
+
+                print(
+                    "\n===================================="
+                )
+
+                print(
+                    "JSON Parsing Failed"
+                )
+
+                print(
+                    f"Custom ID : {custom_id}"
+                )
+
+                print(
+                    "Model Response:"
+                )
+
+                print(
+                    response_text
+                )
+
+                print(
+                    f"\nError : {e}"
+                )
+
+                print(
+                    "====================================\n"
+                )
+
+                continue
 
             results.append(
                 {
