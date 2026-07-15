@@ -1,5 +1,6 @@
 import json
 import os
+import uuid
 
 from services.prompt_service import (
     get_active_base_prompt
@@ -32,7 +33,7 @@ def create_batch_request_files(
         )
 
         file_name = (
-            f"batch_"
+            f"{uuid.uuid4()}_batch_"
             f"{batch_number:03d}.jsonl"
         )
 

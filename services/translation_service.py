@@ -2,66 +2,95 @@ import time
 
 from deep_translator import GoogleTranslator
 
-
 MAX_RETRIES = 3
-
 INITIAL_DELAY = 30
+
+MAX_TRANSLATION_CHARS = 4500
+
+
+def split_text(text, max_chars=MAX_TRANSLATION_CHARS):
+
+    if len(text) <= max_chars:
+        return [text]
+
+    chunks = []
+    start = 0
+
+    while start < len(text):
+
+        end = min(start + max_chars, len(text))
+
+        if end < len(text):
+
+            split = text.rfind("\n", start, end)
+
+            if split == -1:
+                split = text.rfind(" ", start, end)
+
+            if split == -1:
+                split = end
+
+            end = split
+
+        chunks.append(text[start:end].strip())
+
+        start = end
+
+    return chunks
 
 
 def translate_to_english(article_text):
 
-    delay = INITIAL_DELAY
+    chunks = split_text(article_text)
 
-    for attempt in range(
-        1,
-        MAX_RETRIES + 1
-    ):
+    translated_chunks = []
 
-        try:
+    for chunk in chunks:
 
-            translated_text = (
-                GoogleTranslator(
-                    source="auto",
-                    target="en"
-                ).translate(
-                    article_text
+        delay = INITIAL_DELAY
+
+        for attempt in range(
+            1,
+            MAX_RETRIES + 1
+        ):
+
+            try:
+
+                translated_text = (
+                    GoogleTranslator(
+                        source="auto",
+                        target="en"
+                    ).translate(chunk)
                 )
-            )
 
-            if attempt > 1:
+                translated_chunks.append(
+                    translated_text
+                )
+
+                break
+
+            except Exception as e:
 
                 print(
-                    f"Translation succeeded on "
-                    f"attempt {attempt}"
+                    f"\nTranslation attempt "
+                    f"{attempt} failed:"
                 )
 
-            return translated_text
+                print(e)
 
-        except Exception as e:
+                if attempt < MAX_RETRIES:
 
-            print(
-                f"\nTranslation attempt "
-                f"{attempt} failed:"
-            )
+                    print(
+                        f"Waiting {delay} seconds "
+                        f"before retry..."
+                    )
 
-            print(e)
+                    time.sleep(delay)
 
-            if attempt < MAX_RETRIES:
+                    delay *= 2
 
-                print(
-                    f"Waiting {delay} seconds "
-                    f"before retry..."
-                )
+                else:
 
-                time.sleep(
-                    delay
-                )
+                    return None
 
-                delay *= 2
-
-    print(
-        f"\nTranslation failed after "
-        f"{MAX_RETRIES} attempts."
-    )
-
-    return None
+    return "\n".join(translated_chunks)

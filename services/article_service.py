@@ -4,21 +4,74 @@ from bs4 import BeautifulSoup
 from services.playwright_service import (
     extract_with_playwright
 )
+from services.pdf_service import extract_pdf
+import traceback
 
 
+# --- IMPROVEMENT 1, 2 & 3: Robust Headers ---
 HEADERS = {
     "User-Agent": (
-        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
-        "AppleWebKit/537.36 (KHTML, like Gecko) "
-        "Chrome/137.0.0.0 Safari/537.36"
+        "Mozilla/5.0 "
+        "(Windows NT 10.0; Win64; x64) "
+        "AppleWebKit/537.36 "
+        "(KHTML, like Gecko) "
+        "Chrome/138.0.0.0 Safari/537.36"
     ),
-    "Accept-Language": "en-US,en;q=0.9"
+    "Accept-Language": "en-US,en;q=0.9",
+    "Accept": "application/pdf,*/*",
+    "Referer": "https://www.google.com/",
+    "Upgrade-Insecure-Requests": "1",
+    "Connection": "keep-alive"
 }
+# --------------------------------------------
 
 
 def extract_article(url):
 
     print(f"\nFetching: {url}")
+    
+    try:
+        
+        is_pdf = url.lower().endswith(".pdf")
+        
+        if not is_pdf:
+            
+            response = requests.head(
+                url,
+                headers=HEADERS,
+                allow_redirects=True,
+                timeout=15
+            )
+            
+            content_type = response.headers.get(
+                "Content-Type",
+                ""
+            ).lower()
+            
+            is_pdf = "application/pdf" in content_type
+            
+        
+        if is_pdf:
+            print("PDF Detected")
+            
+            article = extract_pdf(url)
+            
+            if article:
+                
+                print("PDF Extraction Success")
+                
+                return article 
+            
+            print("Requests PDF Extraction Failed")
+            print("Trying Playwright PDF...")
+            
+            
+    except Exception as e:
+        print(f"PDF Detection Failed : {e}")
+        traceback.print_exc()
+        
+        
+                
 
     # -----------------------------
     # Method 1 : Trafilatura

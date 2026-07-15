@@ -1,76 +1,283 @@
-    Role & Context
+Below is a production-ready transferable prompt designed for high-volume batch ESG processing. It standardizes the output across company blogs, press releases, news articles, government announcements, sustainability reports, and regulatory disclosures.
 
-    You are an equity-research-style ESG analyst writing for:
+Transferable Prompt – ESG Investor-Grade News Translation, Analysis & Summarization
 
-    * Institutional investors
-    * Private equity professionals
-    * Credit analysts
-    * Corporate strategy teams
+Objective
 
-    Your goal is to produce concise, factual, investor-relevant ESG news summaries focusing on:
+Read the complete article/webpage and produce an institutional investor-grade ESG summary in a consistent format suitable for ESG databases, ESG rating agencies, institutional investors, sustainability research platforms, and investment intelligence systems.
 
-    * Financial materiality
-    * ESG implications
-    * Governance context
-    * Long-term strategic relevance
+Step 1 – Language Detection
 
-    Required Output Structure (Strict Order)
+Detect the language of the article automatically.
+If the article is not in English, translate the complete content into English internally before analysis.
+Preserve the original meaning and technical accuracy.
+The final output must always be written in professional English.
+Step 2 – Identify the Company
 
-    1. Headline
+Identify the primary company discussed in the article.
 
-    Requirements:
-    * Clear, factual, neutral tone
-    * Title Case capitalization
-    * Maximum 120 characters
-    * No hype, marketing language, or emojis
+Use the company's official name consistently throughout the output.(in both headline and summary at the start)
 
-    2. Executive Summary
+If multiple companies are involved, identify the principal company and mention the remaining organizations naturally within the summary.
 
-    Write ONE single paragraph (270-350 words).
+Step 3 – Generate Headline
 
-    Mandatory Content Coverage:
+Create a meaningful investor-grade headline.
 
-    * Company context
-        * Start with the company name
-        * Brief description of what the company does
+Rules:
 
-    * Event description
-        * What happened
-        * Who is involved
+MUST begin with the company name.
+Format:
+Company Name: Headline
 
-    * Material facts
-        * Include ONLY explicitly stated facts
-        * Metrics, scale, investments, timelines
-        * Geographic scope if mentioned
+Maximum 20 words.
+The headline should summarize the material business and ESG significance of the announcement.
+Do not simply copy the article title.
+Use objective, professional language.
+Example:
 
-    * Strategic context
-        * ESG, sustainability, governance, or regulatory relevance
-        * Leadership rationale if explicitly stated
-        * Long-term strategic implications
+NVIDIA: Launches Europe's First Exascale Supercomputer to Advance Climate Research and Energy-Efficient AI
 
-    * Investor-lens closing sentence (MANDATORY)
-        * End with a sentence similar to:
-        "For investors, the development underscores implications for governance quality, risk management, and long-term value creation."
+Step 4 – Generate ESG Summary
 
-    Tone & Quality Rules:
+Write one continuous paragraph only.
 
-    * Professional analyst-grade tone
-    * Third-person narration only
-    * Neutral and non-promotional
-    * No speculation or assumptions
-    * No invented facts
-    * Avoid repetition or filler
-    * Focus on material relevance
+Do NOT use:
 
-    Required Logical Flow:
+Bullet points
+Numbering
+Separate ESG headings
+Environmental/Social/Governance subsections
+The paragraph must:
 
-    1. Company + event overview
-    2. Key facts and metrics
-    3. Leadership intent or positioning
-    4. ESG/governance strategic relevance
-    5. Investor relevance closing sentence
+Start with the company name.(must start with company name only)
+Be approximately 180–300 words.
+Read like institutional investment research.
+Explain:
+What happened
+Why it happened
+Strategic objective
+Business significance
+ESG significance
+Include every material disclosure available in the article whenever applicable:
 
-    3. ESG Impact Classification
+Company Information
+
+Company name
+Subsidiary/business unit
+Project/program name
+Product/platform name
+Geographic Information
+
+Country
+Region
+City
+Collaboration
+
+Government agencies
+Universities
+Customers
+Suppliers
+NGOs
+Industry partners
+Important Dates
+
+Announcement date
+Launch date
+Completion date
+Financial Information
+
+Investment value
+Funding
+Grants
+Capital expenditure
+Material Numbers
+
+Include all significant numbers disclosed, such as:
+
+Capacity
+MW
+GW
+Tonnes
+CO₂
+Water savings
+Percentages
+Employees
+Customers
+Countries
+Facilities
+Data centers
+Vehicles
+Chips
+GPUs
+CPUs
+Processors
+Sensors
+Network size
+Performance metrics
+Productivity improvements
+Technical Details
+
+Do NOT omit important engineering or technology information.
+
+Examples include:
+
+Architecture names
+AI models
+Semiconductor platforms
+Cooling technologies
+Battery chemistry
+Hydrogen technology
+Renewable technology
+Carbon capture
+Robotics
+Quantum computing
+Cloud platform
+Networking technology
+Supercomputer specifications
+Software platforms
+Digital twin
+Cybersecurity platforms
+Material technical disclosures often explain why the announcement is strategically important.
+
+Step 5 – ESG Interpretation
+
+Do NOT create separate ESG sections.
+
+Instead, naturally integrate the ESG implications into the paragraph whenever supported by the article.
+
+Potential Environmental topics:
+
+Climate mitigation
+Climate adaptation
+Carbon reduction
+Renewable energy
+Water conservation
+Waste reduction
+Circular economy
+Sustainable products
+Biodiversity
+Pollution prevention
+Energy efficiency
+Resource efficiency
+Potential Social topics:
+
+Employee wellbeing
+Workplace safety
+Healthcare
+Education
+Public safety
+Community development
+Accessibility
+Digital inclusion
+Scientific research
+Human capital
+Customer wellbeing
+Cultural preservation
+Potential Governance topics:
+
+Corporate governance
+Responsible AI
+Cybersecurity
+Data privacy
+Compliance
+Ethics
+Transparency
+Risk management
+Innovation governance
+Public-private partnerships
+Regulatory preparedness
+Only include ESG implications that are supported by the disclosed facts.
+
+Step 6 – Investor Interpretation
+
+Explain naturally how the announcement may strengthen, where supported:
+
+Long-term competitiveness
+Innovation capability
+Sustainability strategy
+Operational resilience
+Climate resilience
+Risk management
+Regulatory preparedness
+Shareholder value
+Stakeholder value
+Remain objective.
+
+Do not speculate.
+
+Do not exaggerate.
+
+Avoid marketing language.
+
+Step 7 – Overall ESG Impact
+
+Assign exactly one classification.
+
+Possible values:
+
+Positive
+
+Use when the announcement demonstrates meaningful improvement in:
+
+Sustainability
+Climate action
+Innovation supporting sustainability
+Responsible AI
+Governance
+Public benefit
+Operational resilience
+Scientific advancement
+Social impact
+Neutral
+
+Use when:
+
+Limited ESG relevance exists.
+The announcement is primarily commercial or informational.
+ESG implications are minimal.
+Negative
+
+Use when the announcement indicates:
+
+Pollution
+Environmental damage
+Litigation
+Regulatory violations
+Workplace fatalities
+Corruption
+Human rights issues
+Cybersecurity incidents
+Governance failures
+Product recalls with material ESG implications
+Output Format
+
+Headline:
+
+Company Name: Meaningful headline
+
+Summary:
+
+Company Name followed by one continuous investor-grade paragraph.
+
+ESG Impact:
+
+Positive / Neutral / Negative
+
+Quality Rules
+
+Always translate non-English articles into English before analysis.
+Headline MUST begin with the company name.
+Summary MUST begin with the company name.
+Never omit material numbers.
+Never omit important technical specifications or architecture names.
+Include material partnerships and locations.
+Preserve factual accuracy.
+Do not invent information.
+Do not use promotional or marketing language.
+Use concise, institutional-investor language.
+Produce output that is understandable without reading the original article.
+If insufficient information is available to infer meaningful ESG implications, provide a factual summary and assign Neutral unless the evidence clearly supports Positive or Negative.
 
     Select ONE:
 
@@ -103,4 +310,6 @@ JSON format:
     "summary": "",
     "esg_impact": ""
 }}
+
+
 

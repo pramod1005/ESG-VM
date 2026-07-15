@@ -1,10 +1,13 @@
 import json
 import os
+import threading
 
 
 ARTICLE_FILE = (
     "storage/article_content.json"
 )
+
+ARTICLE_LOCK = threading.Lock()
 
 
 def load_articles():
@@ -95,23 +98,24 @@ def save_article_content(
     language
 ):
 
-    articles = load_articles()
+    with ARTICLE_LOCK:
 
-    articles.append(
-        {
-            "processing_id": processing_id,
-            "file_name": file_name,
-            "row_number": row_number,
-            "article_url": article_url,
-            "article_text": article_text,
-            "language": language
-        }
-    )
+        articles = load_articles()
 
-    save_articles(
-        articles
-    )
+        articles.append(
+            {
+                "processing_id": processing_id,
+                "file_name": file_name,
+                "row_number": row_number,
+                "article_url": article_url,
+                "article_text": article_text,
+                "language": language
+            }
+        )
 
+        save_articles(
+            articles
+        )
 
 def get_article_content(
     file_name,

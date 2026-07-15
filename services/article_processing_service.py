@@ -17,6 +17,10 @@ from services.token_estimation_service import (
 from services.article_storage_service import (
     save_article_content
 )
+from services.translation_cache_service import (
+    get_cached_translation,
+    save_translation
+)
 
 
 def process_single_article(
@@ -61,29 +65,45 @@ def process_single_article(
 
         if language != "en":
 
-            print(
-                "\nTranslating Article To English"
+
+            cached_translation = get_cached_translation(
+                article_text
             )
 
-            translated_text = (
-                translate_to_english(
-                    article_text
-                )
-            )
-
-            if translated_text:
+            if cached_translation is not None and cached_translation.strip():
 
                 print(
-                    "\nTranslation Successful"
+                    "Translation Cache Hit"
                 )
 
-                article_text = translated_text
+                article_text = cached_translation
 
             else:
-
                 print(
-                    "\nTranslation Failed, Using Original Text"
+                    "\nTranslating Article to English..."
                 )
+                translated_text = translate_to_english(
+                    article_text
+                )
+
+                if translated_text:
+
+                    print(
+                        "\nTranslation Successful"
+                    )
+
+                    save_translation(
+                        article_text,
+                        translated_text
+                    )
+
+                    article_text = translated_text
+
+                else:
+
+                    print(
+                        "\nTranslation Failed, Using Original Text"
+                    )
 
         article_tokens = (
             estimate_article_tokens(
